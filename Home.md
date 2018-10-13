@@ -1,5 +1,10 @@
 Enlaces interesantes
 
+(Buscar sobre qué es MQTT-SN )
+
+A Comparison of IoT Gateway Protocols: MQTT and Modbus
+https://software.intel.com/en-us/articles/a-comparison-of-iot-gateway-protocols-mqtt-and-modbus
+
 Cómo conectar MQTT con ESP8266, Raspberry Pi y Mosquitto
 https://programarfacil.com/esp8266/mqtt-esp8266-raspberry-pi/
 
