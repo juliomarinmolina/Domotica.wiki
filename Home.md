@@ -36,3 +36,13 @@ https://www.youtube.com/watch?v=LYbslPvaRJg
 
 
 Binding binario para OpenHab (1.8)
+
+Souliss
+https://souliss-es.blogspot.com/2016/05/estructura-del-codigo-souliss.html
+
+ver ejemplo de codigo souliss para comunicar varios 485 (en el foro de souliss españa)
+
+Seguimos a Jorge Pascual
+https://www.youtube.com/watch?v=l5-nJl7bMYc
+
+https://groups.google.com/forum/#!topic/souliss-es/lp-hdCCaWuc
