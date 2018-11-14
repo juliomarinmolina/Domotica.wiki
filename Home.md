@@ -20,6 +20,13 @@ https://www.rinconingenieril.es/rs485-arduino/
 Cómo usar RS485
 https://www.youtube.com/watch?v=kmRiLgNMcs4
 
+Souliss y 485:
+http://www.dromegaweb.info/souliss-la-casa-domotica/nodo04/
+http://www.dromegaweb.info/casa-domotica-souliss-nodo-rs-485/
+
+Los ejemplos de Souliss para 485
+https://github.com/souliss/souliss/blob/friariello/examples/usart/e01_GarageDoor_n1/e01_GarageDoor_n1.ino
+
 
 Primeros Pasos con MQTT
 https://ricveal.com/blog/primeros-pasos-mqtt/
@@ -41,8 +48,9 @@ Souliss
 https://souliss-es.blogspot.com/2016/05/estructura-del-codigo-souliss.html
 
 ver ejemplo de codigo souliss para comunicar varios 485 (en el foro de souliss españa)
+https://groups.google.com/forum/#!topic/souliss-es/lp-hdCCaWuc
 
 Seguimos a Jorge Pascual
 https://www.youtube.com/watch?v=l5-nJl7bMYc
 
-https://groups.google.com/forum/#!topic/souliss-es/lp-hdCCaWuc
+
