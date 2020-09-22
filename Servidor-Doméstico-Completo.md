@@ -1,0 +1,1 @@
+Arranque de Rasberry Pi4 con HDD externo SSD a traves de USB.
