@@ -1,0 +1,2 @@
+Sigueindo el [siguiente video ](https://youtu.be/8vC3D19e_Ac) de Andreas Spiess.
+Y su resumen de comandos [guardados en su dropbox.](https://www.dropbox.com/s/4ja28kzu8d48p0m/USB%20Boot%20final%20commands.docx?dl=0)
