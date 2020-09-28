@@ -7,3 +7,6 @@ https://www.youtube.com/watch?v=a6mjt8tWUws
 
 Ya nos hemos registrado en DuckDNS. (ver captura en PC)
 https://github.com/gcgarner/IOTstack/wiki/Accessing-your-Device-from-the-internet
+
+tenemos a la Pi en la 192.168.0.112
+
