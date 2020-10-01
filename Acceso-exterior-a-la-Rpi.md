@@ -31,5 +31,10 @@ y la explicación [aquí](https://luiszambrana.com.ar/2020/06/13/configurar-duck
 # Ahora necesitamos configurar la VPN
 * Quizás haya que crear un redireccionamiento del puerto de VPN???
 * Fijar la IP de la Rpi
-* Configurar PiVPN en la raspberry
+## Configurar PiVPN en la raspberry
+Sguiisndo [este video](https://www.youtube.com/watch?v=15VjDVCISj0) y [este blog](https://www.jabenitez.com/2018/10/01/instalar-un-servidor-vpn-en-raspberry-pi-con-openvpn/)
+
+* Ejecutar
+
+
 
