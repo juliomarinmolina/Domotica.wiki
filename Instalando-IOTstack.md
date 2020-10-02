@@ -34,5 +34,11 @@ https://kvmnet.es/que-es-pivpn/
 
 https://www.jabenitez.com/2018/10/01/instalar-un-servidor-vpn-en-raspberry-pi-con-openvpn/
 
+`curl -L https://install.pivpn.io | bash`
+ hay un momento que pide un DNS pugloco y te da una lista, he seleccionado Google.
+Por otro lado hay un moento que pregunta algo asi como que si los clientes usaran una IP publica on un nombre DNS DNS, le he dicho que pipa961.duckdns.org, espero que funcione.
+
+
+Pencdiente crear usarios en PiVPN
 
 ## NodeRed
