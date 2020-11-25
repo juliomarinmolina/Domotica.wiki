@@ -55,16 +55,12 @@ Pencdiente crear usarios en PiVPN
 Tenemos que conectar MariaDB con nextcloudDB
 en el doker-compose.yml
 
-    `nextcloud_db:`
-    `environment:`
-
-      `- MYSQL_ROOT_PASSWORD=stronger_password`
-
-      `- MYSQL_PASSWORD=strong_password`
-
-      `- MYSQL_DATABASE=nextcloud`
-
-      `- MYSQL_USER=nextcloud`
+    `nextcloud_db:
+    environment:
+       - MYSQL_ROOT_PASSWORD=stronger_password
+       - MYSQL_PASSWORD=strong_password
+       - MYSQL_DATABASE=nextcloud
+       - MYSQL_USER=nextcloud`
 
 mariadb:
     `environment:`
