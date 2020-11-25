@@ -70,6 +70,24 @@ mariadb:
 
 tienen que coincidir
 
+Para ponerle un disco externo mecánico:
+Antes de insertar nada:
+pi@raspberrypi:~/IOTstack $ sudo blkid
+/dev/sda1: LABEL_FATBOOT="boot" LABEL="boot" UUID="4AD7-B4D5" TYPE="vfat" PARTUUID="b6fe4316-01"
+/dev/sda2: LABEL="rootfs" UUID="2887d26c-6ae7-449d-9701-c5a4018755b0" TYPE="ext4" PARTUUID="b6fe4316-02"
+
+Le inserto un disco sin particionar:
+pi@raspberrypi:~/IOTstack $ sudo blkid
+/dev/sda1: LABEL_FATBOOT="boot" LABEL="boot" UUID="4AD7-B4D5" TYPE="vfat" PARTUUID="b6fe4316-01"
+/dev/sda2: LABEL="rootfs" UUID="2887d26c-6ae7-449d-9701-c5a4018755b0" TYPE="ext4" PARTUUID="b6fe4316-02"
+/dev/sdb: PTUUID="89ec2981" PTTYPE="dos"
+
+Una vez particinoado en Ext4
+pi@raspberrypi:~/IOTstack $ sudo blkid
+/dev/sda1: LABEL_FATBOOT="boot" LABEL="boot" UUID="4AD7-B4D5" TYPE="vfat" PARTUUID="b6fe4316-01"
+/dev/sda2: LABEL="rootfs" UUID="2887d26c-6ae7-449d-9701-c5a4018755b0" TYPE="ext4" PARTUUID="b6fe4316-02"
+/dev/sdb1: LABEL="Externo" UUID="a9d47058-3367-4a4f-9c98-984cb3838285" TYPE="ext4" PARTUUID="89ec2981-01"
+pi@raspberrypi:~/IOTstack $ 
 
 
 
