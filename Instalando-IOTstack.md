@@ -53,6 +53,7 @@ Pencdiente crear usarios en PiVPN
 
 ## NextCloud
 Siguiendo [el blog del "suizo"](https://www.sensorsiot.org/wireguard-and-nextcloud/)
+Pendiente echar un vistazo a otra zona [aquí](https://sensorsiot.github.io/IOTstack/Containers/NextCloud/)
 Tenemos que conectar MariaDB con nextcloudDB
 en el doker-compose.yml
 
@@ -72,7 +73,14 @@ en el doker-compose.yml
 
 tienen que coincidir
 
-Para ponerle un disco externo mecánico:
+Hay que editar docker-compose.yml y añadirle la línea del nuevo disco
+    nextcloud:
+        volumes:
+          - /Disk1:/Disk1
+Crear en el raiz el directorio del disco
+    mkdir /Disk1
+Con 
+    sudo blkid podremos ver cual es la PARTUID para crearle una entrada en el fstab
 
 Antes de insertar nada:
 
@@ -92,8 +100,10 @@ Una vez particinoado en Ext4
     pi@raspberrypi:~/IOTstack $ sudo blkid
     /dev/sda1: LABEL_FATBOOT="boot" LABEL="boot" UUID="4AD7-B4D5" TYPE="vfat" PARTUUID="b6fe4316-01"
     /dev/sda2: LABEL="rootfs" UUID="2887d26c-6ae7-449d-9701-c5a4018755b0" TYPE="ext4" PARTUUID="b6fe4316-02"
-    /dev/sdb1: LABEL="Externo" UUID="a9d47058-3367-4a4f-9c98-984cb3838285" TYPE="ext4" PARTUUID="89ec2981-01"
+    /dev/sdb1: LABEL="Externo" UUID="a9d47058-3367-4a4f-9c98-984cb3838285" TYPE="ext4" **PARTUUID="89ec2981-01"**
     pi@raspberrypi:~/IOTstack $ 
 
-
+Luego
+    sudo nano /etc/fstab
+    PARTUUID="89ec2981-01" dev/Disk1           ext4    defaults,auto,users,rw,nofail 0 0
 
