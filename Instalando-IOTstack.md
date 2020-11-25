@@ -56,7 +56,6 @@ Tenemos que conectar MariaDB con nextcloudDB
 en el doker-compose.yml
 
 `nextcloud_db:`
-
     `environment:`
 
       `- MYSQL_ROOT_PASSWORD=stronger_password`
