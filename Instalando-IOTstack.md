@@ -52,6 +52,7 @@ Pencdiente crear usarios en PiVPN
 ## NodeRed
 
 ## NextCloud
+Siguiendo [el blog del "suizo"](https://www.sensorsiot.org/wireguard-and-nextcloud/)
 Tenemos que conectar MariaDB con nextcloudDB
 en el doker-compose.yml
 
