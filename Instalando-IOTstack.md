@@ -107,3 +107,19 @@ Luego
     sudo nano /etc/fstab
     PARTUUID="89ec2981-01" dev/Disk1           ext4    defaults,auto,users,rw,nofail 0 0
 
+Hay que cambiar los permisos de acceso al disco:
+
+    sudo chown -R www-data:www-data /Disk1
+    sudo chmod -R 0750 /Disk1
+
+Quizás haya que rebootar la Pi
+
+Ya podemos entrar a la dirweb de nextcloud
+en mi caso
+    http://192.168.0.110:9321
+rellenamos el cuadro de administrador con usuario admin y la contraseña que vayamos a querer como administrador.
+en los 4 campos de abajo, 
+    nextcloud
+    "la contraseña que hayamos puesto en docker-compose.yml"
+    nextcloud
+    nextcloud_db
