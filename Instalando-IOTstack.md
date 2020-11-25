@@ -115,11 +115,26 @@ Hay que cambiar los permisos de acceso al disco:
 Quizás haya que rebootar la Pi
 
 Ya podemos entrar a la dirweb de nextcloud
-en mi caso
+en mi caso:
+
     http://192.168.0.110:9321
 rellenamos el cuadro de administrador con usuario admin y la contraseña que vayamos a querer como administrador.
-en los 4 campos de abajo, 
+en los 4 campos de abajo:
+
     nextcloud
     "la contraseña que hayamos puesto en docker-compose.yml"
     nextcloud
     nextcloud_db
+
+Hay que habilitar el disco externo en la config de la APP Web:
+navegar y activar:
+    Aplicaciones -> Apps Destacadas -> External Storage support 
+
+Encontraremos una nueva línea en Administración
+    Configuarción -> Almacenamiento Externo:
+
+    Nombre de la carpeta: "El que nosotros queramos"
+    Tipo de almacenamiento: Local
+    Configuración: /Disk1
+
+    
