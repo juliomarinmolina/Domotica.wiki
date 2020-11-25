@@ -62,21 +62,21 @@ en el doker-compose.yml
        - MYSQL_DATABASE=nextcloud
        - MYSQL_USER=nextcloud
 
-mariadb:
-    `environment:`
-      `- MYSQL_ROOT_PASSWORD=stronger_password`
-      `- MYSQL_PASSWORD=strong_password`
-      `- MYSQL_DATABASE=nextcloud`
-      `- MYSQL_USER=nextcloud`
+    mariadb:
+    environment:
+      - MYSQL_ROOT_PASSWORD=stronger_password
+      - MYSQL_PASSWORD=strong_password
+      - MYSQL_DATABASE=nextcloud
+      - MYSQL_USER=nextcloud
 
 tienen que coincidir
 
 Para ponerle un disco externo mecánico:
 Antes de insertar nada:
 
-`pi@raspberrypi:~/IOTstack $ sudo blkid`
-`/dev/sda1: LABEL_FATBOOT="boot" LABEL="boot" UUID="4AD7-B4D5" TYPE="vfat" PARTUUID="b6fe4316-01"`
-`/dev/sda2: LABEL="rootfs" UUID="2887d26c-6ae7-449d-9701-c5a4018755b0" TYPE="ext4" PARTUUID="b6fe4316-02"`
+    pi@raspberrypi:~/IOTstack $ sudo blkid
+    /dev/sda1: LABEL_FATBOOT="boot" LABEL="boot" UUID="4AD7-B4D5" TYPE="vfat" PARTUUID="b6fe4316-01"
+    /dev/sda2: LABEL="rootfs" UUID="2887d26c-6ae7-449d-9701-c5a4018755b0" TYPE="ext4" PARTUUID="b6fe4316-02"
 
 Le inserto un disco sin particionar:
 
