@@ -1,16 +1,29 @@
-Siguiendo principalmente [este video "del suizo"](https://youtu.be/a6mjt8tWUws) que lo que hace es instalar [IOTstack](https://github.com/gcgarner/IOTstack/wiki)
-
+Siguiendo principalmente [este video "del suizo"](https://youtu.be/a6mjt8tWUws) que lo que hace es instalar IOTstack 
+Aunque el proyecto salió de [IOTstack](https://github.com/gcgarner/IOTstack/wiki)
 https://github.com/gcgarner/IOTstack/wiki/Getting-Started
+
+Él se ha clonado el proyecto y parece que lo tiene algo más actualizado.
+Seguimos mejor [con su manual.](https://sensorsiot.github.io/IOTstack/Getting-Started/)
+
+Por diversas razones al final hemos probado de la forma automática y la manual
+## Instalación Manual
 
 Ejecutaremos los siguientes comandos
 
 `sudo apt-get install git`
-
 `git clone https://github.com/gcgarner/IOTstack.git ~/IOTstack`
-
+## Instalación Automática
+`curl -fsSL https://raw.githubusercontent.com/SensorsIot/IOTstack/master/install.sh | bash`
+## Ejecutar el menú
 `cd ~/IOTstack`
-
 `./menu.sh`
+E instalamos Docker
+Select "Native Installs"
+Select "Install Docker and Docker-Compose"
+Rebootamos y entramos de nuevo en el menú para seleccionar los contenedores que necesitemos.
+OJO!! he usado `sudo ./menu.sh` espero no haberme equivocado, si sudo me salia una GUI nueva más pequeña que no me ha funcionado
+ 
+y ahora se descargarán e "instalarán" con
 
 En este menu seleccionamos los contenedores que nos interesan.
 
