@@ -29,7 +29,7 @@ el comando que hay que meter dentro es
 y la explicación [aquí](https://luiszambrana.com.ar/2020/06/13/configurar-duck-dns-en-raspberrypi/)
 
 # Ahora necesitamos configurar la VPN
-* Quizás haya que crear un redireccionamiento del puerto de VPN???
+* Quizás haya que crear un redireccionamiento del puerto de VPN??? Sí el UDP 1194
 * Fijar la IP de la Rpi
 ## Configurar PiVPN en la raspberry
 Sguiisndo [este video](https://www.youtube.com/watch?v=15VjDVCISj0) y [este blog](https://www.jabenitez.com/2018/10/01/instalar-un-servidor-vpn-en-raspberry-pi-con-openvpn/)
