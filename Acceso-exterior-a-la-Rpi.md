@@ -48,8 +48,8 @@ Pero básicamente es:
 Hay un momento que pide un DNS público y te da una lista, he seleccionado Google.
 Por otro lado hay un momento que pregunta algo asi como que si los clientes usaran una IP publica on un nombre DNS DNS, le he dicho que [midominio en].duckdns.org.
 Finalmente hay que "rebutar" la pi, y luego crear un usuario nuevo para la PiVPN
-`sudo pivpn add`
-
+`pivpn -a`
+Esto nos crea un archivo .ovpn en el directorio /home/pi/ovpns  para llevarlo al futuro cliente y crear la configuarción adecuada para conectarse desde él. El certificado que se crea caduca en 1080 días hoy es 13 de Marzo del 2021.
 
 
 * Ejecutar
