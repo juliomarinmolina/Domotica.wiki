@@ -47,8 +47,7 @@ Pero básicamente es:
 
 Hay un momento que pide un DNS público y te da una lista, he seleccionado Google.
 Por otro lado hay un momento que pregunta algo asi como que si los clientes usaran una IP publica on un nombre DNS DNS, le he dicho que [midominio en].duckdns.org.
-
-hay que crear usuarios en PiVPN
+Finalmente hay que "rebutar" la pi, y luego crear un usuario nuevo para la PiVPN
 `sudo pivpn add`
 
 
