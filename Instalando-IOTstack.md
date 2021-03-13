@@ -36,31 +36,6 @@ Después
 ## Portainer
 ## Pihole
 https://youtu.be/i4dScdc2HEs
-## PiVPN
-
-
-https://www.youtube.com/watch?v=15VjDVCISj0
-
-https://www.jabenitez.com/2018/10/01/instalar-un-servidor-vpn-en-raspberry-pi-con-openvpn/
-
-https://kvmnet.es/que-es-pivpn/
-
-https://www.jabenitez.com/2018/10/01/instalar-un-servidor-vpn-en-raspberry-pi-con-openvpn/
-
-He decidido seguir este
-https://pimylifeup.com/raspberry-pi-vpn-server/
-
-
-`curl -L https://install.pivpn.io | bash`
-
-Hay un momento que pide un DNS pugloco y te da una lista, he seleccionado Google.
-Por otro lado hay un moento que pregunta algo asi como que si los clientes usaran una IP publica on un nombre DNS DNS, le he dicho que pipa961.duckdns.org, espero que funcione.
-
-
-Pencdiente crear usarios en PiVPN
-`sudo pivpn add`
-
-
 
 ## NodeRed
 
