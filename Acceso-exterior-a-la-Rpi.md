@@ -36,20 +36,32 @@ Sguiisndo [este video](https://www.youtube.com/watch?v=15VjDVCISj0) y [este blog
 
 ## PiVPN
 
+https://www.jabenitez.com/2018/10/01/instalar-un-servidor-vpn-en-raspberry-pi-con-openvpn/
+
+https://kvmnet.es/que-es-pivpn/
 
 https://www.jabenitez.com/2018/10/01/instalar-un-servidor-vpn-en-raspberry-pi-con-openvpn/
-https://kvmnet.es/que-es-pivpn/
-https://www.jabenitez.com/2018/10/01/instalar-un-servidor-vpn-en-raspberry-pi-con-openvpn/
+
 En una vez anterior seguí :[esta guía.](https://pimylifeup.com/raspberry-pi-vpn-server/)
+
 y otra vez seguí [este video.](https://www.youtube.com/watch?v=15VjDVCISj0):
+
 Pero básicamente es:
+
 `curl -L https://install.pivpn.io | bash`
 
 Hay un momento que pide un DNS público y te da una lista, he seleccionado Google.
+
 Por otro lado hay un momento que pregunta algo asi como que si los clientes usaran una IP publica on un nombre DNS DNS, le he dicho que [midominio en].duckdns.org.
+
 Finalmente hay que "rebutar" la pi, y luego crear un usuario nuevo para la PiVPN
+
 `pivpn -a`
-Esto nos crea un archivo .ovpn en el directorio /home/pi/ovpns  para llevarlo al futuro cliente y crear la configuarción adecuada para conectarse desde él. El certificado que se crea caduca en 1080 días hoy es 13 de Marzo del 2021.
+
+Esto nos crea un archivo .ovpn en el directorio /home/pi/ovpns para llevarlo al futuro cliente y crear la configuarción adecuada para conectarse desde él. 
+
+El certificado que se crea caduca en 1080 días hoy es 13 de Marzo del 2021.
+
 
 
 * Ejecutar
