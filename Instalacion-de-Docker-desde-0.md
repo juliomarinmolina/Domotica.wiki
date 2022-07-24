@@ -2,6 +2,7 @@ Esta docu viene de [blog de Domotica Solar](https://domotica.solar/instalar-soft
 
 [y este vídeo](https://www.youtube.com/watch?v=qINfRMpXOVQ)
 
+Y el último punto, el de Portainer tiene mucho de usabilidad [en este vídeo](https://www.youtube.com/watch?v=_vvpLnvmITg)
 
 # Instalar docker
 curl -fsSL https://get.docker.com -o get-docker.sh  
