@@ -2,7 +2,7 @@ Esta docu viene de [blog de Domotica Solar](https://domotica.solar/instalar-soft
 
 [y este vídeo](https://www.youtube.com/watch?v=qINfRMpXOVQ)
 
-Y el último punto, el de Portainer tiene mucho de usabilidad [en este vídeo](https://www.youtube.com/watch?v=_vvpLnvmITg)
+
 
 # Instalar docker
 curl -fsSL https://get.docker.com -o get-docker.sh  
@@ -74,3 +74,6 @@ docker run -itd -p 8000:8000 -p 9000:9000 --name=portainer --restart=always -v /
 Podemo lanzar portainer en el navegador
 Nos pide que le demos una contraseña
 Y luego le diremos que en eltorno de contenedores que vamos a usar es Doker
+
+Y el último punto, el de Portainer tiene mucho de usabilidad [en este vídeo](https://www.youtube.com/watch?v=_vvpLnvmITg)
+- min 12:46 Crear nuevos contenedores (ejemplo mosquitto) desde portatiner
