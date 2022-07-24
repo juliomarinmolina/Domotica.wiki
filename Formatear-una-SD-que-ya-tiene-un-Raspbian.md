@@ -1,9 +1,9 @@
-Con Linux
+## Con Linux
 
 
 
 
-Con windows
+## Con windows
 
 en cmd ejecutar DiskPart 
 Sale un nuevo terminal.
