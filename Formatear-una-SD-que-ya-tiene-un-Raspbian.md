@@ -1,7 +1,19 @@
 ## Con Linux
+Info de [este enlace](https://forums.raspberrypi.com/viewtopic.php?t=180050)
 
+identificamos el disco:
 
+`juliomarin@portatilmarin:~$ sudo fdisk -l`
 
+Desmontamos la unidad:
+
+`juliomarin@portatilmarin:~$ sudo umount /dev/mmcblk0p*`
+
+Borramos:
+
+`sudo dd bs=8M conv=noerror,sync if=/dev/zero of=/dev/mmcblk0`
+
+Tarda un buen rato y sin devolver nada el terminal....
 
 ## Con windows
 
