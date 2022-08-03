@@ -63,10 +63,49 @@ mkdir /docker/grafana/var/lib/grafana
 docker run --name grafana -itd --user $(id -u) --restart=always -p 3000:3000 -v /docker/grafana/var/lib/grafana:/var/lib/grafana grafana/grafana 
 
 # Home Assistant 
+OJO no hemos usado este, hemos instalado Homee Assistan Supervised (Ver siguiente punto)
 mkdir /docker/homeassistant 
 mkdir /docker/homeassistant/config 
 #ejecucion home assistant 
 docker run --name="home-assistant" -itd --restart=always -e "TZ=Europe/Madrid" -v /docker/homeassistant/config:/config --net=host homeassistant/raspberrypi4-homeassistant:stable
+
+# Home Assistant Supervised (Antes HASSIO) y la tienda de plugins HACS
+Instalación de Home Assistant Supervised: [Este vídeo](https://www.youtube.com/watch?v=oxQFQTyNN9o) y
+los siguientes comandos que hemos copiado [de su blog](https://domotica.solar/instalar-home-assistant-supervised-con-docker-rapido-y-facil)
+
+
+`sudo apt update` 
+
+`sudo apt upgrade`
+
+`sudo apt install -y software-properties-common apparmor-utils avahi-daemon dbus jq network-manager` 
+Instalamos dependencias.
+
+`curl -sL "https://raw.githubusercontent.com/Kanga-Who/home-assistant/master/supervised-installer.sh" > supervised-installer.sh`
+con curl descargamos el script de instalación
+
+`chmod 777 supervised-installer.sh`
+le damos permisos de ejecución
+
+`sudo ./supervised-installer.sh  -m raspberrypi4 -d /docker/hassio/`    
+Ejecutamos
+ojo, el comando -m raspberry4 depende de tu equipo o raspberry3
+y con el -d la carpeta donde vamos a guardarlo
+OJO este comando casca con el siguiente error 
+`Job for docker.service failed because the control process exited with error code.`
+`See "systemctl status docker.service" and "journalctl -xe" for details.`
+
+y te deja muerto todo el docker..... quizás se soluciona aqui
+https://appuals.com/cannot-connect-to-the-docker-daemon-at-unix-var-run-docker-sock/
+
+Era por leer los Mijia Temp que craquee aqui
+https://www.pacienciadigital.com/temperatura-humedad-home-assistant/
+
+`clear`
+
+
+Y la instalación de la tienda HACS: [en este video](https://www.youtube.com/watch?v=xCqtSCo5Kro) 
+y los comandos desde el blog [con los comandos](https://domotica.solar/hacs-instalar-en-home-assistant-con-docker-en-5-minutos)
 
 # Portainer
 docker run -itd -p 8000:8000 -p 9000:9000 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v /docker/portainer:/data portainer/portainer-ce
