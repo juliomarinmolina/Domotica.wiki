@@ -122,3 +122,7 @@ Y luego le diremos que en eltorno de contenedores que vamos a usar es Doker
 
 Y el último punto, el de Portainer tiene mucho de usabilidad [en este vídeo](https://www.youtube.com/watch?v=_vvpLnvmITg)
 - min 12:46 Crear nuevos contenedores (ejemplo mosquitto) desde portatiner
+
+
+Desinstalar Docker.
+https://docs.docker.com/engine/install/ubuntu/#uninstall-docker-engine
