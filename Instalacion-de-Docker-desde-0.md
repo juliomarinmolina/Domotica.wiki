@@ -10,7 +10,8 @@ Esta docu viene de [blog de Domotica Solar](https://domotica.solar/instalar-soft
 
 `sudo usermod -aG docker pi` Nos modifica los permisos de acceso para que Pi este en el grupo Docker
  
-# creacion carpetas donde guardar datos 
+## creacion carpetas donde guardar datos 
+ 
 `sudo mkdir /docker`
 Creamos la carpeta docker 
 
