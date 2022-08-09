@@ -3,33 +3,39 @@ Esta docu viene de [blog de Domotica Solar](https://domotica.solar/instalar-soft
 [y este vídeo](https://www.youtube.com/watch?v=qINfRMpXOVQ)
 
 
-
 # Instalar docker
-curl -fsSL https://get.docker.com -o get-docker.sh  
-graba el archivo get-doker desde la web
+`curl -fsSL https://get.docker.com -o get-docker.sh` descarga el archivo get-doker desde la web
 
-sudo sh get-docker.sh        
-Ejecutamos la instalación 
+`sudo sh get-docker.sh` Ejecutamos la instalación 
 
-sudo usermod -aG docker pi
-Nos modifica los permisos de acceso para que Pi este en el grupo Docker
+`sudo usermod -aG docker pi` Nos modifica los permisos de acceso para que Pi este en el grupo Docker
  
 # creacion carpetas donde guardar datos 
-sudo mkdir /docker
+`sudo mkdir /docker`
 Creamos la carpeta docker 
-sudo chown pi /docker
-Le decimos que sea de pi
-mkdir /docker/nodered
-mkdir /docker/nodered/data
-La carpeta de datos de nodered
+
+`sudo chown pi /docker` Le decimos que sea de pi
+
+`mkdir /docker/nodered`
+
+`mkdir /docker/nodered/data` La carpeta de datos de nodered.
+
 Hay que reiniciar antes del próximo comando.
 
 # instalacion nodered
-docker run --name nodered -itd --restart=always -p 1880:1880 -v /docker/nodered/data:/data  nodered/node-red
+`docker run --name nodered -itd --restart=always -p 1880:1880 -v /docker/nodered/data:/data  nodered/node-red`
 
-comando_ejecutar_con nombre nodered_en modo terminal y que pueda verlo_Se reinicia si se reinicia la Pi_Puertos expuestos_
-_el directorio /data del contenedor será docker/nodered/data de nuestra pi
-_Y que la imagen que nos descarque es el de nodered
+**Descripción:**
+
+`docker run --name nodered -itd...` ejecutar con nombre nodered en modo terminal y que se vea en la terminal.
+
+`...--restart=always...` Se reinicia tb el servicio si se reinicia la Pi.
+
+`...-p 1880:1880...` Puertos expuestos.
+
+`-v /docker/nodered/data:/data` El directorio /data del contenedor será el directorio/docker/nodered/data de nuestra pi.
+
+`nodered/node-red` Y que la imagen que nos descarque es el de nodered.
 
 `docker ps` visualizaría los contenedores activos
 `docker stop nodered`   paramos el contenedor
