@@ -148,9 +148,11 @@ y los comandos desde el blog [con los comandos](https://domotica.solar/hacs-inst
 # Portainer
 docker run -itd -p 8000:8000 -p 9000:9000 --name=portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v /docker/portainer:/data portainer/portainer-ce
 
+Si pasa mucho timepo quizás haya que relanzarlo con `docker restart portainer`
+
 Podemo lanzar portainer en el navegador
 Nos pide que le demos una contraseña
-Y luego le diremos que en eltorno de contenedores que vamos a usar es Doker
+Y luego le diremos que el entorno de contenedores que vamos a usar para Doker es Socket, nos exije nombre, le hemos puesto "DockerEntornoSocket" 
 
 Y el último punto, el de Portainer tiene mucho de usabilidad [en este vídeo](https://www.youtube.com/watch?v=_vvpLnvmITg)
 - min 12:46 Crear nuevos contenedores (ejemplo mosquitto) desde portatiner
