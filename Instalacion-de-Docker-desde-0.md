@@ -2,6 +2,7 @@ Esta docu viene de [blog de Domotica Solar](https://domotica.solar/instalar-soft
 
 [y este vídeo](https://www.youtube.com/watch?v=qINfRMpXOVQ)
 
+Por si en el futuro queremos saber de Docker-compose [ver aquí p.e.](https://dev.to/ebarrioscode/que-demonios-es-docker-docker-compose-y-como-dockerizar-dotnet-core-webapi-y-sql-server-en-un-ambiente-de-desarrollo-ideal-95a)
 
 # Instalar docker
 `curl -fsSL https://get.docker.com -o get-docker.sh` descarga el archivo get-doker desde la web
@@ -91,11 +92,20 @@ mkdir /docker/grafana/var/lib/grafana
 docker run --name grafana -itd --user $(id -u) --restart=always -p 3000:3000 -v /docker/grafana/var/lib/grafana:/var/lib/grafana grafana/grafana 
 
 # Home Assistant 
-OJO no hemos usado este, hemos instalado Homee Assistan Supervised (Ver siguiente punto)
-mkdir /docker/homeassistant 
-mkdir /docker/homeassistant/config 
-#ejecucion home assistant 
-docker run --name="home-assistant" -itd --restart=always -e "TZ=Europe/Madrid" -v /docker/homeassistant/config:/config --net=host homeassistant/raspberrypi4-homeassistant:stable
+OJO no hemos usado este, hemos instalado Homee Assistan Supervised (Ver siguiente punto).
+
+`mkdir /docker/homeassistant`
+
+`mkdir /docker/homeassistant/config` 
+
+# Ejecutar (e instala puesto que no lo tiene en local) Home Assistant.
+
+Notar al final `homeassistant/raspberrypi4-homeassistant:stable` para RPi4.
+
+Y para la 3 con Rasbian64bits 
+
+`docker run --name="home-assistant" -itd --restart=always -e "TZ=Europe/Madrid" -v /docker/homeassistant/config:/config --net=host homeassistant/raspberrypi4-homeassistant:stable`
+
 
 # Home Assistant Supervised (Antes HASSIO) y la tienda de plugins HACS
 Instalación de Home Assistant Supervised: [Este vídeo](https://www.youtube.com/watch?v=oxQFQTyNN9o) y
