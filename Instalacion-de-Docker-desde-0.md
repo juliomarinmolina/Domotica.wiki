@@ -10,20 +10,41 @@ Esta docu viene de [blog de Domotica Solar](https://domotica.solar/instalar-soft
 
 `sudo usermod -aG docker pi` Nos modifica los permisos de acceso para que Pi este en el grupo Docker
  
-## creacion carpetas donde guardar datos 
+## Creacion carpetas donde guardar datos 
  
 `sudo mkdir /docker`
 Creamos la carpeta docker 
 
 `sudo chown pi /docker` Le decimos que sea de pi
+Hay que reiniciar antes del próximo comando.
+
+
+## Algunos comando útiles. 
+Para verificar que puede ejecutar los comandos de Docker sin sudo ejecute el siguiente comando que descargará una imagen de prueba, la ejecutará en un contenedor, imprimirá un mensaje "Hola desde Docker":
+
+`docker container run hello-world` 
+
+`docker ps` visualizaría los contenedores activos.
+
+[De esta web](https://es.joecomp.com/how-install-use-docker-raspberry-pi) las siguientes cosas
+La mayoría de las imágenes de Docker están disponibles en Docker Hub. Es un servicio de registro basado en la nube que, entre otras funcionalidades, se utiliza para mantener las imágenes de Docker en un repositorio público o privado.
+
+Para buscar una imagen del registro de Docker Hub, use el comando de docker search . Por ejemplo, para buscar una imagen de Debian, escribiría:
+
+`docker search debian` 
+
+`docker stop nodered`   paramos el contenedor.
+
+`docker start nodered`  iniciamos el contenedor.
+
+
+# instalacion nodered
 
 `mkdir /docker/nodered`
 
 `mkdir /docker/nodered/data` La carpeta de datos de nodered.
 
-Hay que reiniciar antes del próximo comando.
 
-# instalacion nodered
 `docker run --name nodered -itd --restart=always -p 1880:1880 -v /docker/nodered/data:/data  nodered/node-red`
 
 **Descripción:**
