@@ -92,7 +92,7 @@ mkdir /docker/grafana/var/lib/grafana
 docker run --name grafana -itd --user $(id -u) --restart=always -p 3000:3000 -v /docker/grafana/var/lib/grafana:/var/lib/grafana grafana/grafana 
 
 # Home Assistant 
-OJO no hemos usado este, hemos instalado Homee Assistan Supervised (Ver siguiente punto).
+OJO SÍ hemos usado este,  Intentamos insinstalar Home Assistan Supervised (Ver siguiente punto) pero dió error y encima nos tira abajo portainer ¿Quizas pq en el vídeo de ejemplo era con una RPi 4???.
 
 `mkdir /docker/homeassistant`
 
@@ -102,9 +102,12 @@ OJO no hemos usado este, hemos instalado Homee Assistan Supervised (Ver siguient
 
 Notar al final `homeassistant/raspberrypi4-homeassistant:stable` para RPi4.
 
-Y para la 3 con Rasbian64bits 
+Y creo que para la 3 ¿con 64bits?  `homeassistant/raspberrypi3-homeassistant`
+ATENCIÓN nos ha lanzado un warning, pero parece que se ejecuta:
 
-`docker run --name="home-assistant" -itd --restart=always -e "TZ=Europe/Madrid" -v /docker/homeassistant/config:/config --net=host homeassistant/raspberrypi4-homeassistant:stable`
+`WARNING: The requested image's platform (linux/arm/v7) does not match the detected host platform (linux/arm64/v8) and no specific platform was requested`
+
+`docker run --name="Home Assistant" -itd --restart=always -e "TZ=Europe/Madrid" -v /docker/homeassistant/config:/config --net=host homeassistant/raspberrypi3-homeassistant:stable`
 
 
 # Home Assistant Supervised (Antes HASSIO) y la tienda de plugins HACS
@@ -156,6 +159,24 @@ Y luego le diremos que el entorno de contenedores que vamos a usar para Doker es
 
 Y el último punto, el de Portainer tiene mucho de usabilidad [en este vídeo](https://www.youtube.com/watch?v=_vvpLnvmITg)
 - min 12:46 Crear nuevos contenedores (ejemplo mosquitto) desde portatiner
+
+# Instalando Servidor de MQTT (Mosquito) desde Portainer:
+`Add Container` -> 
+
+`Name` -> Mosquitto
+
+`Image` -> eclipse-mosquitto
+
+Publicamos puertos:
+
+`Manual network port publishing` -> 
+
+host 1883 -> container 1883
+
+host 9001 -> container 9001
+
+`Restart Policy` -> Restart Allways
+
 
 
 Desinstalar Docker.
