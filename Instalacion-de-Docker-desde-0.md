@@ -98,7 +98,7 @@ OJO SÍ hemos usado este,  Intentamos insinstalar Home Assistan Supervised (Ver 
 
 `mkdir /docker/homeassistant/config` 
 
-# Ejecutar (e instala puesto que no lo tiene en local) Home Assistant.
+# Con Comando "docker run".
 
 Notar al final `homeassistant/raspberrypi4-homeassistant:stable` para RPi4.
 
@@ -109,6 +109,21 @@ ATENCIÓN nos ha lanzado un warning, pero parece que se ejecuta:
 
 `docker run --name="Home Assistant" -itd --restart=always -e "TZ=Europe/Madrid" -v /docker/homeassistant/config:/config --net=host homeassistant/raspberrypi3-homeassistant:stable`
 
+# Con docker compose desde portainer (stack)
+Hemos tenido que actualizar portainer-ce.
+Hemos comfigurado el siguiente código de comfiguración:
+
+`version: '3'`
+`services:`
+  `homeassistant:`
+    `container_name: homeassistant`
+    `image: homeassistant/raspberrypi4-homeassistant:stable`
+    `volumes:`
+      `- /docker/homeassistant/config:/config`
+      `- /etc/localtime:/etc/localtime:ro`
+    `restart: always`
+    `privileged: true`
+    `network_mode: host`
 
 # Home Assistant Supervised (Antes HASSIO) y la tienda de plugins HACS
 Instalación de Home Assistant Supervised: [Este vídeo](https://www.youtube.com/watch?v=oxQFQTyNN9o) y
