@@ -63,8 +63,10 @@ Esto nos crea un archivo .ovpn en el directorio /home/pi/ovpns para llevarlo al 
 El certificado que se crea caduca en 1080 días hoy es 13 de Marzo del 2021.
 
 
-
 * Ejecutar
 
+# Instalación y acceso desde un Ubuntu.
 
+ `sudo apt install openvpn -y`
 
+ `sudo openvpn --config pipavpn.ovpn`
