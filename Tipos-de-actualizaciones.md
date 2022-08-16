@@ -1,6 +1,84 @@
 # Actualziar Docker-compose.
 Viene de [esta web](http://www.santiagocarlos.com/como-actualizar-docker-compose-a-la-ultima-version)
 Antes de lo que viene en esa web vamos a hacer copia de seguridad, de almenos lo que llevamos hecho:
+
+
+## Y yo he creado un stack nuevo centalitadomotica".
+Pero como lo he creado con el portainer-ce que se había creado con el Stack anterior IOTStack, tenemos que ver donde guarda los datos de usurio el portainer-ce de IOTStack
+tenmos que ir a:
+
+`IOTstack/volumes/portainer-ce/data/compose/2/docker-compose.yml`
+
+y nos copiamos su contenido:
+
+`version: '3'`   
+`services: 
+ homeassistant:  
+   container_name: homeassistant
+    image: homeassistant/raspberrypi4-homeassistant:stable
+    volumes:
+      - /docker/homeassistant/config:/config
+      - /etc/localtime:/etc/localtime:ro
+    restart: always
+    privileged: true
+    network_mode: host`
+
+## Paramos docker-compose:
+`pi@raspberrypi:~ $ cd IOTstack/`  
+`pi@raspberrypi:~/IOTstack $ docker-compose down`  
+`WARNING: Some networks were defined but are not used by any service: iotstack_nw_internal`  
+`Stopping portainer-ce ... done`  
+`Stopping pihole       ... done`  
+`Removing portainer-ce ... done`  
+`Removing nextcloud    ... done`  
+`Removing mosquitto    ... done`  
+`Removing openhab      ... done`  
+`Removing nextcloud_db ... done`  
+`Removing homer        ... done`  
+`Removing influxdb     ... done`  
+`Removing mariadb      ... done`  
+`Removing grafana      ... done`  
+`Removing pihole       ... done`  
+`Removing network IOTstack_Net`  
+`Removing network iotstack_default`  
+`Removing network IOTstack_VPN`  
+`Removing network IOTstack_NextCloud`  
+
+Desintalamos la version de docker-compose
+`sudo apt-get remove docker-compose`
+
+el comando anterio parece no haber surtido efecto.
+Pruebo con:
+
+`sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-compose-plugin`
+
+ahora sí,
+y tb borro contenedores, imagenes.... con
+
+`sudo rm -rf /var/lib/docker`     
+`sudo rm -rf /var/lib/containerd`  
+`sudo apt-get update`  
+ 
+Y ya aqui, ir a [mi manual "Instalar Docker desde 0"](https://github.com/juliomarinmolina/Domotica/wiki/Instalacion-de-Docker-desde-0#instalar-docker)  
+
+
+# Actualizar un contenedor:
+
+Resumen de [este video](https://youtu.be/5mHkRI0zPr4)
+## Por comandos:
+
+## En Portainer:
+
+## Desde Docker compose:
+
+Te tienes que ir al directorio de ese stack, pq si no no va a encontrar el archivo de comfiguración:
+
+`pi@raspberrypi:~ $ cd IOTstack/`
+
+Y allí, ejecutar el comando de actualización:
+
+`pi@raspberrypi:~/IOTstack $ docker-compose pull portainer-ce`
+
 ## De lo que se creó con IOTStack, guardo el archivo
 `IOTstack/docker-compose.yml `
 
@@ -220,79 +298,3 @@ networks:
   # hosts_nw:
   #   driver: hosts
 _
-
-## Y yo he creado un stack nuevo centalitadomotica".
-Pero como lo he creado con el portainer-ce que se había creado con el Stack anterior IOTStack, tenemos que ver donde guarda los datos de usurio el portainer-ce de IOTStack
-tenmos que ir a:
-
-`IOTstack/volumes/portainer-ce/data/compose/2/docker-compose.yml`
-
-y nos copiamos su contenido:
-
-`version: '3'`   
-`services: 
- homeassistant:  
-   container_name: homeassistant
-    image: homeassistant/raspberrypi4-homeassistant:stable
-    volumes:
-      - /docker/homeassistant/config:/config
-      - /etc/localtime:/etc/localtime:ro
-    restart: always
-    privileged: true
-    network_mode: host`
-
-## Paramos docker-compose:
-`pi@raspberrypi:~ $ cd IOTstack/`  
-`pi@raspberrypi:~/IOTstack $ docker-compose down`  
-`WARNING: Some networks were defined but are not used by any service: iotstack_nw_internal`  
-`Stopping portainer-ce ... done`  
-`Stopping pihole       ... done`  
-`Removing portainer-ce ... done`  
-`Removing nextcloud    ... done`  
-`Removing mosquitto    ... done`  
-`Removing openhab      ... done`  
-`Removing nextcloud_db ... done`  
-`Removing homer        ... done`  
-`Removing influxdb     ... done`  
-`Removing mariadb      ... done`  
-`Removing grafana      ... done`  
-`Removing pihole       ... done`  
-`Removing network IOTstack_Net`  
-`Removing network iotstack_default`  
-`Removing network IOTstack_VPN`  
-`Removing network IOTstack_NextCloud`  
-
-Desintalamos la version de docker-compose
-`sudo apt-get remove docker-compose`
-
-el comando anterio parece no haber surtido efecto.
-Pruebo con:
-
-`sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-compose-plugin`
-
-ahora sí,
-y tb borro contenedores, imagenes.... con
-
-`sudo rm -rf /var/lib/docker`     
-`sudo rm -rf /var/lib/containerd`  
-`sudo apt-get update`  
- 
-Y ya aqui, ir a   
-
-
-# Actualizar un contenedor:
-
-Resumen de [este video](https://youtu.be/5mHkRI0zPr4)
-## Por comandos:
-
-## En Portainer:
-
-## Desde Docker compose:
-
-Te tienes que ir al directorio de ese stack, pq si no no va a encontrar el archivo de comfiguración:
-
-`pi@raspberrypi:~ $ cd IOTstack/`
-
-Y allí, ejecutar el comando de actualización:
-
-`pi@raspberrypi:~/IOTstack $ docker-compose pull portainer-ce`
