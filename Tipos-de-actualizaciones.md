@@ -267,18 +267,17 @@ Desintalamos la version de docker-compose
 
 el comando anterio parece no haber surtido efecto.
 Pruebo con:
+
 `sudo apt-get purge docker-ce docker-ce-cli containerd.io docker-compose-plugin`
+
 ahora sí,
 y tb borro contenedores, imagenes.... con
-`sudo rm -rf /var/lib/docker`   
-`sudo rm -rf /var/lib/containerd`
-sudo apt-get update
 
- sudo apt-get install \
-    ca-certificates \
-    curl \
-    gnupg \
-    lsb-release   
+`sudo rm -rf /var/lib/docker`     
+`sudo rm -rf /var/lib/containerd`  
+`sudo apt-get update`  
+ 
+Y ya aqui, ir a   
 
 
 # Actualizar un contenedor:
