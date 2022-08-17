@@ -88,6 +88,8 @@ mkdir /docker/grafana/var
 mkdir /docker/grafana/var/lib 
 mkdir /docker/grafana/var/lib/grafana 
 
+Si queremos hacerlo con un Stack de docker-compose [tenemos un buen ejemplo en este vídeo](https://www.youtube.com/watch?v=vq985cyrldQ&t=3s)
+
 # ejecucion grafana 
 docker run --name grafana -itd --user $(id -u) --restart=always -p 3000:3000 -v /docker/grafana/var/lib/grafana:/var/lib/grafana grafana/grafana 
 
