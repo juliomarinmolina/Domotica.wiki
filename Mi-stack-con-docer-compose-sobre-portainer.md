@@ -1,6 +1,9 @@
 
 Para node-red hemos necesitado:
-`sudo chown 1000:1000 -R /docker/nodered/data`
+
+`sudo chown 1000:1000 -R /docker/nodered/data` 
+
+No se si esto hace falta realmente, pq al final hemos optado por pasar a la versión 2.2.3 
 
 ### Archivo de desarrollo
 version: '3'  
@@ -18,7 +21,7 @@ services:
 #services:
  node-red:
    container_name: nodered
-   image: nodered/node-red:latest #investigar qué implica esta tag
+   image: nodered/node-red:2.2.3 #investigar qué implica esta tag
    volumes:
       - /docker/nodered/data:/data
    restart: always
