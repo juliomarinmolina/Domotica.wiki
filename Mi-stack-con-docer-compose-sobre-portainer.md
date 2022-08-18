@@ -3,7 +3,9 @@ Para node-red hemos necesitado:
 
 `sudo chown 1000:1000 -R /docker/nodered/data` 
 
-No se si esto hace falta realmente, pq al final hemos optado por pasar a la versión 2.2.3 
+Este comando viene de [aquí](https://nodered.org/docs/getting-started/docker#using-a-host-directory-for-persistence-bind-mount) (Sección: "Using a Host Directory for Persistence (Bind Mount)") recomendado por uno los cometarios del vídeo DomoticaSolar [Instalar Software Gestión Domótica y Solar. Más Fácil imposible!!](https://www.youtube.com/watch?v=qINfRMpXOVQ)
+
+Pero no se si esto hace falta realmente, pq al final hemos optado por pasar a la versión 2.2.3 en vez de la latest que es de la 3.
 
 ### Archivo de desarrollo
 version: '3'  
