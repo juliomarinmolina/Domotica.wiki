@@ -194,6 +194,54 @@ host 9001 -> container 9001
 
 `Restart Policy` -> Restart Allways
 
+Por si quieremos publicar algun mensaje desde la propia Rpi necesitamos instalar el cliente de MQTT en la Pi
+`sudo apt-get install mosquitto-clients`
+Si queremos mandar algo:
+`mosquitto_pub -h localhost -t "/raspberry/temperatura" -m "hola"`
+[Esta enlace](https://domotiqueros.com/como-instalar-node-red-en-portainer/#permisosNodeRed) nos ha ha sido de ayuda.
+Con portainer crea el servicio y funciona, pero no he sabido como enlazarlo con noderad para que nodered pueda leer de mqtt. Solo lo he conseguido con un stack que relaciona a ambos:
+version: '3'  
+services:
+  mosquitto:
+   image: eclipse-mosquitto:latest
+   container_name: mosquitto
+   restart: always
+   volumes:
+      - /docker/mosquitto/config:/mosquitto/config
+      - /docker/mosquitto/logs:/mosquitto/log
+      - /docker/mosquitto/data:/mosquitto/data
+   ###networks:
+   ###  - localnet
+   ports:
+     - 1883:1883
+     - 9001:9001
+   environment:
+     - TZ=Europe/Madrid 
+      
+  node-red:
+   container_name: nodered
+   image: nodered/node-red
+   volumes:
+     - /docker/nodered/data:/data
+   restart: always
+   ports:
+     - 1880:1880
+   depends_on:  
+     - mosquitto
+
+Y además hemos tenido que crear 
+/docker/mosquitto/
+y el archivo: 
+sudo nano /docker/mosquitto/config/mosquitto.conf
+con el siguiente texto:
+
+persistence true
+persistence_location /mosquitto/data/
+listener 1883
+allow_anonymous true
+
+pa si no mqtt no acepta entradas anonimas
+
 
 
 Desinstalar Docker.
